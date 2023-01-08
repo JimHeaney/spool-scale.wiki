@@ -15,6 +15,14 @@ Jump to:
 
 The design for the Artillery Sidewinder X1 re-uses the printer's stock sheet metal spool rollers, and adds a load cell on a 3D printed mount underneath each one. The SpoolScale is then mounted on a 3rd, separate 3D-printed mount.
 
+Note: This design does not work with spools thinner than ~60mm. 
+
+## Assembly Steps
+
+todo
+
+## Photos
+
 ![PXL_20221229_195823489](https://user-images.githubusercontent.com/20119374/211219537-257c23a2-535f-4f94-849a-53acda822b56.jpg)
 
 ![image](https://user-images.githubusercontent.com/20119374/211220044-ba79dce6-416d-4866-9c37-144f4f350972.png)
