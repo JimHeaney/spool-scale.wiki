@@ -1,20 +1,71 @@
 # Introduction
 
+This is the primary user's manual for the SpoolScale. The contents of this manual are written specifically for use with hardware version V1.2, running software version V1.2.1. 
 
-_Note: Throughout the documentation for the SpoolScale, collapsible text sections are used to make things easy to navigate. Here is an example of one;_
+# Wiring
 
 <details>
-    <summary>To open, click on me!</summary>
+<summary>Click to show pinout</summary>
 
-To close, just click the same spot again!
+![SpoolScale Pinout](https://raw.githubusercontent.com/JimHeaney/spool-scale/main/Core/SpoolScale%20Pinout.png)
 
 </details>
 
-# Wiring
+When wiring the SpoolScale, it is recommended to use 22 gauge or larger stranded wire where possible. Try to reduce the amount of exposed copper wire outside of each screw terminal, to minimize the risk of short-circuits. 
+
+## Power
+
+The SpoolScale runs on 5 volts, and all inputs/outputs are at 5-volt logic levels. Do not connect the SpoolScale directly to any system that does not have 5-volt compatible logic input/outputs! If interfacing the SpoolScale with a 3D printer's electronics, the two systems must share a ground connection (although power for the SpoolScale can optionally be supplied by an external supply). The SpoolScale nominally draws ??? milliamps while operating, less if the screen is dimmed or off.
+
+The power input has 2 self-healing polymer fuses on it, both rated for a minimum hold current of 1 amp and a maximum trip current of 1.8 amps. One of these is for the internal circuitry of the SpoolScale, and the other is for the warning output.  The input is also protected by a Zener diode with a nominal voltage of 5.6 volts, to reduce damage from accidental overvoltage. 
+
+## Warning
+
+There is a warning connector on the far side of the SpoolScale's screw terminal that can be used to trigger an external device when/if the filament remaining drops below 50 grams. If this happens, the terminal labeled "Warning Ground" will switch from high impedance to ground. This can be used to connect to a microcontroller, an LED, a buzzer, etc. to indicate the printer is low on filament. This output is only active when the SpoolScale is in its active state and defaults to high impedance when the SpoolScale is in idle mode. 
+
+For the convenience of wiring this output to an LED or buzzer, the screw terminal adjacent to it is a 5-volt output, drawn directly from the 5-volt input of the SpoolScale.
+
+## Brightness
+
+The brightness of the SpoolScale's display can be adjusted to one of 8 intensity levels using the two terminals labeled "Brightness". The SpoolScale will default to full brightness if these pins are left disconnected or shorted together. Other brightness settings can be achieved by putting a resistive device between these two terminals. Statis brightnesses can be set with resistors, or a photoresistor or potentiometer can be used to vary the brightness. The following table details the nominal resistance for each brightness step:
+
+| Range        | Nominal    | Brightness |
+| ------------ | ---------- | ---------- |
+| 10k to 20k   | 15k        | 0 (Off)    |
+| 1k to 2.3k   | 1.6k       | 1          |
+| 2.3k to 3.6k | 3k         | 2          |
+| 3.6k to 5k   | 4.3k       | 3          |
+| 5k to 6.3k   | 5.6k       | 4          |
+| 6.3k to 7.6k | 6.8k       | 5          |
+| 7.6k to 9k   | 8.2k       | 6          |
+| <1k, >20k    | No Connect | 7 (Max)    |
+
+It should be noted that these brightness steps are what the internal circuitry uses, and do not linearly correlate to what the human eye can see. So steps towards the bottom of the scale will seem much more drastic than those towards the top. 
+
+## GPIO
+
+The SpoolScale has two terminals, referred to as GPIO #1 and GPIO #2 respectively, that are intended for interfacing with 3D printers.
+
+If operating the SpoolScale independent of a 3D printer, these can be left disconnected and the SpoolScale will always be on.
+
+If the SpoolScale is connected to a 3D printer's I/O and an M42 or similar G-code command is being used to change it from active to idle mode, either (or both) of the GPIO terminals can be used. If either one is pulled to ground, the SpoolScale will enter idle mode. When pulled high or disconnected (each pin has an internal 10k pullup), the SpoolScale will return to active mode. 
+
+If the SpoolScale is connected to a USB-UART adapter for configuration, GPIO #1 is the RX, and GPIO #2 is the TX. 
+
+If the SpoolScale is connected as an i2C slave device, GPIO #1 is SCL, and GPIO #2 is SDA. Both of these are internally pulled up with a 10k resistor. 
 
 # Configuration
 
 It is necessary to configure the SpoolScale before use. There are two different ways to do this; with a USB-Serial adapter, or with an i2C keypad. The i2C keypad is the suggested way of configuring the SpoolScale as it is much more convenient and unlocks more functionality.
+
+<details>
+<summary>Mode Configuration</summary>
+
+## Mode Configuration
+
+The first thing to configure is the mode of operation. This can only be done when the SpoolScale is powered off. The mode of operation is selected using a switch on the back of the Spool Scale. If switched down, the SpoolScale will enter GPIO mode upon startup. If switched up, the SpoolScale will enter i2C mode upon startup. If the switch is left in the center, the SpoolScale will enter UART configuration mode upon startup. 
+
+<details>
 
 <details>
     <summary>Configuration with Keypad</summary>
@@ -23,9 +74,9 @@ It is necessary to configure the SpoolScale before use. There are two different 
 
 _Note: Configuration with keypad only works if the SpoolScale is in GPIO mode._
 
-First, connect the keypad to your SpoolScale using the included RJ12 cable. It is recommended to connect the keypad to the SpoolScale while it is powered off, but plugging the keypad into an already-powered-on SpoolScale should work. If it doesn't, simply power cycle the SpoolScale to correct any issues. It is also important to note that the keypad inputs are ignored if the SpoolScale has been disabled by the printer's GPIO, so you can only configure settings when the SpoolScale is on and in idle mode (when the screen is displaying the weight). 
+First, connect the keypad to your SpoolScale using the included RJ12 cable. It is recommended to connect the keypad to the SpoolScale while it is powered off, but plugging the keypad into an already-powered-on SpoolScale usually works. It is important to note that the keypad inputs are ignored if the SpoolScale has been disabled by the printer's GPIO, so you can only configure settings when the SpoolScale is on and in active mode (when the screen is displaying the weight). 
 
-To prevent accidental changing of settings, the first keypress of any settings change has to be held down for 2 seconds. After that, keys can be pressed at any speed, but keep in mind the keypad can only process hitting a single key at a time, so make sure to fully release one key before pressing the next. 
+To prevent accidental changing of settings, the first keypress of any settings change has to be held down for 2 seconds. After that, keys can be pressed at any speed. Keep in mind the keypad can only process hitting a single key at a time, so make sure to fully release one key before pressing the next. 
 
 The following keys can be pressed to modify a setting: 
 
@@ -65,14 +116,29 @@ You can simply remove power from the SpoolScale when you are done configuring it
 
 ## Configuration with i2C
 
-If running in i2C mode, it is possible to configure the SpoolScale directly with the i2C connection. See the section on [Interacting via i2C](https://github.com/JimHeaney/spool-scale/wiki/User-Manual#i2C) for more information.
+If running in i2C mode, it is possible to configure the SpoolScale directly with the i2C connection. See the section on [Interfacing via i2C](https://github.com/JimHeaney/spool-scale/wiki/User-Manual#i2C) for more information.
 
 </details>
 
 # Calibration
 
-# Interacting
+# Interfacing
+
+<details>
+    <summary>Interfacing via GPIO</summary>
 
 ## GPIO
 
+Interfacing via GPIO is the most common operating mode for the SpoolScale, allowing it to interface with nearly any 3D printer, or to run on its own. 
+
+</details>
+
+
+<details>
+    <summary>Interfacing via i2C</summary>
+
 ## i2C
+
+Some modern 3D printers are starting to support i2C 
+
+</details>
