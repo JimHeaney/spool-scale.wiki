@@ -9,7 +9,7 @@ To close, just click the same spot again!
 
 </details>
 
-## Table of Contents (Alphabetical Order):
+## Table of Contents
 
 [Detailed Description](https://github.com/JimHeaney/spool-scale/wiki/Detailed-Description)
 
