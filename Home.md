@@ -1,4 +1,13 @@
-Welcome to the SpoolScale wiki!
+# Welcome to the SpoolScale wiki!
+
+_Note: Throughout the documentation for the SpoolScale, collapsible text sections are used to make things easy to navigate. Here is an example of one;_
+
+<details>
+    <summary>To open, click on me!</summary>
+
+To close, just click the same spot again!
+
+</details>
 
 ## Table of Contents (Alphabetical Order):
 
