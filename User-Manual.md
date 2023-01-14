@@ -15,7 +15,7 @@ When wiring the SpoolScale, it is recommended to use 22 gauge or larger stranded
 
 ## Power
 
-The SpoolScale runs on 5 volts, and all inputs/outputs are at 5-volt logic levels. Do not connect the SpoolScale directly to any system that does not have 5-volt compatible logic input/outputs! If interfacing the SpoolScale with a 3D printer's electronics, the two systems must share a ground connection (although power for the SpoolScale can optionally be supplied by an external supply). The SpoolScale nominally draws ??? milliamps while operating, less if the screen is dimmed or off.
+The SpoolScale runs on 5 volts, and all inputs/outputs are at 5-volt logic levels. Do not connect the SpoolScale directly to any system that does not have 5-volt compatible logic input/outputs! If interfacing the SpoolScale with a 3D printer's electronics, the two systems must share a ground connection (although power for the SpoolScale can optionally be supplied by an external supply). The SpoolScale draws at most 250 milliamps while operating, nominally being around 100mA. With the screen dimmed/off, this drops to below 20mA.
 
 The power input has 2 self-healing polymer fuses on it, both rated for a minimum hold current of 1 amp and a maximum trip current of 1.8 amps. One of these is for the internal circuitry of the SpoolScale, and the other is for the warning output.  The input is also protected by a Zener diode with a nominal voltage of 5.6 volts, to reduce damage from accidental overvoltage. 
 
