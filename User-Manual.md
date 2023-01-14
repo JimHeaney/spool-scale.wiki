@@ -19,6 +19,12 @@ The SpoolScale runs on 5 volts, and all inputs/outputs are at 5-volt logic level
 
 The power input has 2 self-healing polymer fuses on it, both rated for a minimum hold current of 1 amp and a maximum trip current of 1.8 amps. One of these is for the internal circuitry of the SpoolScale, and the other is for the warning output.  The input is also protected by a Zener diode with a nominal voltage of 5.6 volts, to reduce damage from accidental overvoltage. 
 
+## Load Cells
+
+The SpoolScale is designed to work with Wheatstone Bridge load cells. The specific rating and number of load cells needed depend on the 3D printer and spool being used. If a setup uses multiple load cells, they can be wired in parallel, i.e. connect the red wires together, connect the black wires together, etc. If multiple load cells are used, they must all be of the same rating and as close to physically identical as possible. 
+
+The pinout above names the load cell terminals with their most common colors; Excitation Positive being red, Excitation Negative being black, Signal Negative being white, and Signal Positive being green. Reference the specific datasheet for your load cells for which wires are which. Load cells included with the SpoolScale will follow the correct wire coloring. 
+
 ## Warning
 
 There is a warning connector on the far side of the SpoolScale's screw terminal that can be used to trigger an external device when/if the filament remaining drops below 50 grams. If this happens, the terminal labeled "Warning Ground" will switch from high impedance to ground. This can be used to connect to a microcontroller, an LED, a buzzer, etc. to indicate the printer is low on filament. This output is only active when the SpoolScale is in its active state and defaults to high impedance when the SpoolScale is in idle mode. 
